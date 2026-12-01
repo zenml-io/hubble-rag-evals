@@ -7,10 +7,11 @@ Run from the repository root:
 
 from __future__ import annotations
 
-from agent.retrieve import retrieve
+from agent.retrieve import _dense_model, retrieve
 from agent.settings import DEFAULT_K, DENSE_MAX_INPUT_TOKENS, DENSE_MODEL
 from data import load_corpus_and_cases
 from data.types import EvalCase
+from tokenizers import Tokenizer
 
 
 def reciprocal_rank(expected_id: str, returned_ids: list[str]) -> float:
@@ -30,19 +31,30 @@ def answer_in_passages(answer: str, texts: list[str]) -> bool:
     return any(needle in text.casefold() for text in texts)
 
 
-def answer_word_position(passage: str, answer: str) -> int | None:
-    """0-based word index where the answer first appears, or None if absent."""
+def load_untruncated_tokenizer() -> Tokenizer:
+    """Copy fastembed's tokenizer without truncation so we can measure real token offsets."""
+
+    raw = _dense_model().model.tokenizer
+    tokenizer = Tokenizer.from_str(raw.to_str())
+    tokenizer.no_truncation()
+    return tokenizer
+
+
+def answer_token_position(
+    passage: str, answer: str, tokenizer: Tokenizer
+) -> int | None:
+    """0-based token index where the answer first appears, or None if absent."""
 
     haystack = passage.casefold()
     needle = answer.casefold()
     char_index = haystack.find(needle)
     if char_index < 0:
         return None
-    return word_count(passage[:char_index])
+    return len(tokenizer.encode(passage[:char_index], add_special_tokens=False).ids)
 
 
 def share_beyond_limit(positions: list[int | None], limit: int) -> tuple[int, int, float]:
-    """Count cases whose answer starts at or after ``limit`` words (proxy for tokens)."""
+    """Count cases whose answer starts at or after ``limit`` tokens."""
 
     known = [pos for pos in positions if pos is not None]
     beyond = sum(1 for pos in known if pos >= limit)
@@ -93,12 +105,17 @@ def main() -> None:
     avg_hit_words = sum(hit_words) / len(hit_words) if hit_words else 0.0
     avg_miss_words = sum(miss_words) / len(miss_words) if miss_words else 0.0
 
+    tokenizer = load_untruncated_tokenizer()
     hit_positions = [
-        answer_word_position(by_id[case.expected_passage_id], case.expected_answer)
+        answer_token_position(
+            by_id[case.expected_passage_id], case.expected_answer, tokenizer
+        )
         for case in hit_cases
     ]
     miss_positions = [
-        answer_word_position(by_id[case.expected_passage_id], case.expected_answer)
+        answer_token_position(
+            by_id[case.expected_passage_id], case.expected_answer, tokenizer
+        )
         for case in miss_cases
     ]
     hit_beyond, hit_known, hit_beyond_rate = share_beyond_limit(
@@ -119,7 +136,6 @@ def main() -> None:
     )
     print(f"avg_expected_passage_words_hits: {avg_hit_words:.1f}")
     print(f"avg_expected_passage_words_misses: {avg_miss_words:.1f}")
-    # Word index is a proxy for the 512-token truncation window.
     print(
         f"answer_beyond_input_limit_hits: {hit_beyond}/{hit_known} "
         f"({hit_beyond_rate:.4f})"
