@@ -13,6 +13,7 @@ from typing import Any
 from langchain.agents import create_agent
 from kitaru_langgraph import KitaruGraphRunner
 
+from agent.env import load_dotenv
 from agent.prompt import SYSTEM_PROMPT
 from agent.search import search
 from agent.settings import DEFAULT_MODEL
@@ -31,6 +32,7 @@ def factory_kwargs() -> dict[str, Any]:
 def build_graph():
     """Compiled agent without Kitaru recording — for local smoke tests."""
 
+    load_dotenv()
     return create_agent(**factory_kwargs())
 
 
@@ -40,6 +42,7 @@ def build_runner(
 ) -> KitaruGraphRunner:
     """Recorded runner for Kitaru Cloud. Do not wrap a compiled graph directly."""
 
+    load_dotenv()
     return KitaruGraphRunner.from_agent_factory(
         create_agent,
         factory_kwargs=factory_kwargs(),

@@ -24,6 +24,8 @@ source .venv/bin/activate
 pip install -e .
 ```
 
+Copy `.env.example` to `.env` and add your key.
+
 ## Run
 
 Load the corpus and English eval cases:
@@ -36,6 +38,12 @@ Run the naive dense-search check (Recall@5, MRR, miss diagnostics):
 
 ```bash
 python -m agent.check_naive
+```
+
+Smoke-test the LangGraph agent on five eval questions (needs `OPENAI_API_KEY` in `.env`):
+
+```bash
+python -m agent.run_local
 ```
 
 ## Current status

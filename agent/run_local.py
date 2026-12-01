@@ -7,11 +7,11 @@ Run from the repository root:
 
 from __future__ import annotations
 
-import os
 import re
 
 from langchain_core.messages import AIMessage, HumanMessage
 
+from agent.env import require_openai_key
 from agent.graph import build_graph
 from data import load_corpus_and_cases
 from data.types import EvalCase
@@ -61,8 +61,7 @@ def run_case(graph, case: EvalCase) -> None:
 
 
 def main() -> None:
-    if not os.environ.get("OPENAI_API_KEY"):
-        raise SystemExit("Set OPENAI_API_KEY to run the agent locally.")
+    require_openai_key()
 
     _, cases = load_corpus_and_cases()
     if len(cases) < SAMPLE_SIZE:
