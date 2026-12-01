@@ -10,7 +10,9 @@ DEFAULT_RETRIEVER = "naive"
 DEFAULT_K = 5
 
 # Dense model for naive (and later the dense half of hybrid / the rerank pool).
+# fastembed lists this model with 512 input tokens truncation.
 DENSE_MODEL = "BAAI/bge-small-en-v1.5"
+DENSE_MAX_INPUT_TOKENS = 512
 
 
 def retriever_setting() -> str:

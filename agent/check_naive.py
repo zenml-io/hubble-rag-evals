@@ -8,7 +8,7 @@ Run from the repository root:
 from __future__ import annotations
 
 from agent.retrieve import retrieve
-from agent.settings import DEFAULT_K
+from agent.settings import DEFAULT_K, DENSE_MAX_INPUT_TOKENS, DENSE_MODEL
 from data import load_corpus_and_cases
 from data.types import EvalCase
 
@@ -28,6 +28,27 @@ def word_count(text: str) -> int:
 def answer_in_passages(answer: str, texts: list[str]) -> bool:
     needle = answer.casefold()
     return any(needle in text.casefold() for text in texts)
+
+
+def answer_word_position(passage: str, answer: str) -> int | None:
+    """0-based word index where the answer first appears, or None if absent."""
+
+    haystack = passage.casefold()
+    needle = answer.casefold()
+    char_index = haystack.find(needle)
+    if char_index < 0:
+        return None
+    return word_count(passage[:char_index])
+
+
+def share_beyond_limit(positions: list[int | None], limit: int) -> tuple[int, int, float]:
+    """Count cases whose answer starts at or after ``limit`` words (proxy for tokens)."""
+
+    known = [pos for pos in positions if pos is not None]
+    beyond = sum(1 for pos in known if pos >= limit)
+    n = len(known)
+    rate = beyond / n if n else 0.0
+    return beyond, n, rate
 
 
 def main() -> None:
@@ -72,6 +93,23 @@ def main() -> None:
     avg_hit_words = sum(hit_words) / len(hit_words) if hit_words else 0.0
     avg_miss_words = sum(miss_words) / len(miss_words) if miss_words else 0.0
 
+    hit_positions = [
+        answer_word_position(by_id[case.expected_passage_id], case.expected_answer)
+        for case in hit_cases
+    ]
+    miss_positions = [
+        answer_word_position(by_id[case.expected_passage_id], case.expected_answer)
+        for case in miss_cases
+    ]
+    hit_beyond, hit_known, hit_beyond_rate = share_beyond_limit(
+        hit_positions, DENSE_MAX_INPUT_TOKENS
+    )
+    miss_beyond, miss_known, miss_beyond_rate = share_beyond_limit(
+        miss_positions, DENSE_MAX_INPUT_TOKENS
+    )
+
+    print(f"dense_model: {DENSE_MODEL}")
+    print(f"dense_max_input_tokens: {DENSE_MAX_INPUT_TOKENS}")
     print(f"cases: {n}")
     print(f"Recall@{DEFAULT_K}: {recall:.4f} ({hits_at_k}/{n})")
     print(f"MRR: {mrr:.4f}")
@@ -81,6 +119,15 @@ def main() -> None:
     )
     print(f"avg_expected_passage_words_hits: {avg_hit_words:.1f}")
     print(f"avg_expected_passage_words_misses: {avg_miss_words:.1f}")
+    # Word index is a proxy for the 512-token truncation window.
+    print(
+        f"answer_beyond_input_limit_hits: {hit_beyond}/{hit_known} "
+        f"({hit_beyond_rate:.4f})"
+    )
+    print(
+        f"answer_beyond_input_limit_misses: {miss_beyond}/{miss_known} "
+        f"({miss_beyond_rate:.4f})"
+    )
     print("example_misses:")
     for question, expected_id, returned_ids, top_text in example_misses:
         expected_text = by_id.get(expected_id, "")
