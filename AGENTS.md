@@ -51,6 +51,11 @@ by searching NASA documentation about the Hubble Space Telescope.
 - LangGraph tools should return proper ToolMessage results (Kitaru's
   LangGraph history replay requires it; empty results fail).
 - The agent must support Kitaru's tool_policies runtime capability.
+- Kitaru agent lives in the kitaru-demo workspace in Kitaru Cloud.
+- Build the agent with `KitaruGraphRunner.from_agent_factory(create_agent, ...)`,
+  never by wrapping a compiled StateGraph directly. Pass the model as a
+  string (e.g. `"openai:gpt-5.4-mini"`), not a model object.
+- The agent's final answer must cite the passage ID(s) it used.
 
 ## Evaluators (planned)
 - Kitaru built-ins first (e.g. kitaru/tool-policy@1 with required_tools ["search"])
