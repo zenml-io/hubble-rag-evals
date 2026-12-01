@@ -10,6 +10,10 @@ clarity beats cleverness: small files, plain names, short comments explaining wh
 - Python, LangGraph for the agent
 - Kitaru for recording sessions, evaluators, replay and experiments
 - Kitaru docs: https://docs.zenml.io/kitaru (check here before guessing any Kitaru API)
+- fastembed for retrieval: `TextEmbedding` (dense, naive), `SparseTextEmbedding`
+  with `Qdrant/bm25` plus dense scores (hybrid), `TextCrossEncoder` rerankers
+  (rerank). No vector database; with ~107 passages, score similarity in memory.
+  See https://qdrant.github.io/fastembed/ before wiring sparse or rerank APIs.
 
 ## Scenario
 A "mission operations knowledge assistant": an agent that answers questions
@@ -38,6 +42,9 @@ by searching NASA documentation about the Hubble Space Telescope.
   passage / eval-case objects, so the dataset can be swapped later.
 - The retriever is ONE setting with values: "naive" (vector), "hybrid"
   (keyword + vector), "rerank". Not separate agents.
+- Each retriever value is registered in Kitaru as its own agent version
+  (naive = v1, hybrid = v2, rerank = v3); params overrides can't change
+  agent settings.
 - The search tool returns passage IDs with results, so evaluators can
   compute Recall@k and MRR from the recorded session.
 - Tool arguments must be JSON-serializable (needed for Kitaru history replay).
