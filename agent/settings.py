@@ -9,6 +9,9 @@ RETRIEVER_SETTINGS = ("naive", "hybrid", "rerank")
 DEFAULT_RETRIEVER = "naive"
 DEFAULT_K = 5
 
+# Single place for the chat model string (Kitaru replay maps overrides onto this).
+DEFAULT_MODEL = "openai:gpt-5.4-mini"
+
 # Dense model for naive (and later the dense half of hybrid / the rerank pool).
 # fastembed lists this model with 512 input tokens truncation.
 DENSE_MODEL = "BAAI/bge-small-en-v1.5"
