@@ -50,5 +50,12 @@ python -m agent.run_local
 
 - Dataset loaded: **107** passages, **382** English questions
 - Naive search baseline: Recall@5 **0.649**, MRR **0.490**
-- Miss diagnostics added
-- Next up: answer-position check, LangGraph agent, Kitaru recording
+- LangGraph agent, evaluation cohort, and Kitaru recording (`python -m agent.record`)
+- Next up: record the full cohort, add evaluators
+
+## Before publishing
+
+- Remove `KITARU_ACTIVE_SKILL=kitaru-investigation` from normal commands in docs
+  and scripts (use it only when explicitly attributing activity to the skill).
+- Point readers at `kitaru login` and optional `KITARU_SERVER_URL` in `.env` instead
+  of a hardcoded Kitaru server URL in this repository.

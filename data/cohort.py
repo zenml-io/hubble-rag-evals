@@ -13,7 +13,7 @@ class CohortCase(TypedDict):
     case_id: str
     question: str
     expected_answer: str
-    expected_passage_id: str
+    expected_passage_id: str | None
     category: str
     reason: str
 

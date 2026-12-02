@@ -47,6 +47,8 @@ by searching NASA documentation about the Hubble Space Telescope.
   agent settings.
 - The search tool returns passage IDs with results, so evaluators can
   compute Recall@k and MRR from the recorded session.
+- Recall@k and MRR evaluators skip cases where expected_passage_id is None;
+  unanswerable cases are scored only by the abstention evaluator.
 - Tool arguments must be JSON-serializable (needed for Kitaru history replay).
 - LangGraph tools should return proper ToolMessage results (Kitaru's
   LangGraph history replay requires it; empty results fail).
