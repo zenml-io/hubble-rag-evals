@@ -39,6 +39,7 @@ def build_graph():
 def build_runner(
     agent_id: uuid.UUID | None = None,
     agent_version_id: uuid.UUID | None = None,
+    session_name: str | None = None,
 ) -> KitaruGraphRunner:
     """Recorded runner for Kitaru Cloud. Do not wrap a compiled graph directly."""
 
@@ -48,4 +49,5 @@ def build_runner(
         factory_kwargs=factory_kwargs(),
         agent_id=agent_id,
         agent_version_id=agent_version_id,
+        session_name=session_name,
     )
