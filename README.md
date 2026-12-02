@@ -24,6 +24,8 @@ source .venv/bin/activate
 pip install -e .
 ```
 
+Copy `.env.example` to `.env` and add your key.
+
 ## Run
 
 Load the corpus and English eval cases:
@@ -38,9 +40,22 @@ Run the naive dense-search check (Recall@5, MRR, miss diagnostics):
 python -m agent.check_naive
 ```
 
+Smoke-test the LangGraph agent on five eval questions (needs `OPENAI_API_KEY` in `.env`):
+
+```bash
+python -m agent.run_local
+```
+
 ## Current status
 
 - Dataset loaded: **107** passages, **382** English questions
 - Naive search baseline: Recall@5 **0.649**, MRR **0.490**
-- Miss diagnostics added
-- Next up: answer-position check, LangGraph agent, Kitaru recording
+- LangGraph agent, evaluation cohort, and Kitaru recording (`python -m agent.record`)
+- Next up: record the full cohort, add evaluators
+
+## Before publishing
+
+- Remove `KITARU_ACTIVE_SKILL=kitaru-investigation` from normal commands in docs
+  and scripts (use it only when explicitly attributing activity to the skill).
+- Point readers at `kitaru login` and optional `KITARU_SERVER_URL` in `.env` instead
+  of a hardcoded Kitaru server URL in this repository.
