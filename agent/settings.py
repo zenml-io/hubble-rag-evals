@@ -17,6 +17,10 @@ DEFAULT_MODEL = "openai:gpt-5.4-mini"
 DENSE_MODEL = "BAAI/bge-small-en-v1.5"
 DENSE_MAX_INPUT_TOKENS = 512
 
+# Sparse leg of hybrid (BM25-style sparse vectors in fastembed).
+SPARSE_MODEL = "Qdrant/bm25"
+RRF_K = 60
+
 
 def retriever_setting() -> str:
     """Read from the environment so each registered agent version can pin one value."""
