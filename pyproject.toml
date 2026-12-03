@@ -11,7 +11,7 @@ dependencies = [
     "langchain-openai>=1.0",
     "langgraph>=1.0",
     "numpy>=1.26",
-    "kitaru>=0.26",
+    "kitaru[cli,worker]>=0.26",
     "kitaru-langgraph>=0.3",
 ]
 

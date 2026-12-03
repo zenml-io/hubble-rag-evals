@@ -26,6 +26,15 @@ pip install -e .
 
 Copy `.env.example` to `.env` and add your key.
 
+## Kitaru evaluators and replay
+
+Start a Kitaru worker before running evaluators or experiment replays (`kitaru
+worker start`).
+
+Run the worker with low concurrency (e.g. `kitaru worker start --concurrency 2`;
+check `kitaru worker start --help` for the exact flag). Each replay loads the
+embedding models, so high concurrency can exhaust memory on a laptop.
+
 ## Run
 
 Load the corpus and English eval cases:

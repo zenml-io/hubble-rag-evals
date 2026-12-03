@@ -1,0 +1,11 @@
+{
+  "evaluator": "citation_grounded@3",
+  "cohort": "hubble-v1-baseline@1",
+  "keyword_match": "whole-word",
+  "counts": {
+    "grounded": 23,
+    "ungrounded": 9,
+    "no_citation": 2
+  },
+  "changes_from_citation_grounded_v2": []
+}
