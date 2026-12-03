@@ -643,7 +643,7 @@ Sources: [0748430b20d4c32c]
   - 0748430b20d4c32c: yes
 - **Expected answer:** Space Shuttle Discovery
 - **Expected passage ID:** e9f46227d68c4344
-- **My notes:**
+- **My notes:** retrieval@7+ scores each search call separately (v3 replay #0123 had gold at rank 1 in search 2; flat concatenation had wrongly scored MRR 0.17).
 
 ### `41260b23-74aa-48b2-900d-0018cffd6b81`
 
