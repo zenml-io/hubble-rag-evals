@@ -11,8 +11,8 @@ from kitaru.task.evaluator import SessionView
 
 LLM_NODE_NAME = "ChatOpenAI"
 
-# COHORT_KEYWORDS_START
-COHORT_KEYWORDS: dict[str, list[str]] = {
+# COHORT_ANSWER_KEYWORDS_START
+COHORT_ANSWER_KEYWORDS: dict[str, list[str]] = {
     "5e47fce7-8776-4dff-bb96-130ea256b9d9": ['ultraviolet', 'visible'],
     "8abd4f81-bc4c-4733-8f4b-963d68013e06": ['COS|Cosmic Origins Spectrograph'],
     "028a8a27-88cb-47b3-93b6-03faef6a6213": ['4096 by 2048'],
@@ -40,15 +40,15 @@ COHORT_KEYWORDS: dict[str, list[str]] = {
     "1123d131-7a67-455c-94de-3cd6d0ed8a95": ['ESA|European Space Agency'],
     "12d75afb-e06f-4619-a58f-931079890f20": ['NICMOS'],
     "04872b9b-4a92-4269-9ace-24b1273648b6": ['International Space Station'],
-    "12e92235-7eda-4786-949b-ef71613886af": ['Discovery', 'STS-31'],
+    "12e92235-7eda-4786-949b-ef71613886af": ['Discovery'],
     "41260b23-74aa-48b2-900d-0018cffd6b81": ['2011'],
     "53f0360a-1e92-4a20-991c-63de9f69cbe5": ['spherical aberration'],
-    "e0d6de11-f7c8-4f03-b59a-0f655f468051": ['Discovery', 'STS-31'],
+    "e0d6de11-f7c8-4f03-b59a-0f655f468051": ['Discovery'],
     "46c01129-52ec-430a-a3df-7996a00258ab": ['STS-61'],
     "b684a7c3-71b4-4724-9240-5105a4135e19": ['spherical aberration', 'primary mirror'],
     "e2c92ca0-68be-47b1-9d8f-462585f86af7": ['Pillars of Creation']
 }
-# COHORT_KEYWORDS_END
+# COHORT_ANSWER_KEYWORDS_END
 
 
 # KEYWORD_MATCH_START
@@ -94,18 +94,27 @@ def _case_id_from_session(session: SessionView) -> str | None:
     return None
 
 
+def _keywords_for_case(case: dict[str, Any]) -> list[str] | None:
+    answer_only = case.get("answer_keywords_answer_only")
+    if answer_only:
+        return answer_only
+    return case.get("answer_keywords")
+
+
 def _keywords_key(cohort_path: str | None) -> dict[str, list[str]]:
     if cohort_path:
         path = Path(cohort_path)
         with path.open(encoding="utf-8") as handle:
             payload: dict[str, Any] = json.load(handle)
-        return {
-            case["case_id"]: case["answer_keywords"]
-            for case in payload["cases"]
-            if case.get("expected_passage_id") is not None
-            and case.get("answer_keywords")
-        }
-    return COHORT_KEYWORDS
+        out: dict[str, list[str]] = {}
+        for case in payload["cases"]:
+            if case.get("expected_passage_id") is None:
+                continue
+            kw = _keywords_for_case(case)
+            if kw:
+                out[case["case_id"]] = kw
+        return out
+    return COHORT_ANSWER_KEYWORDS
 
 
 def _final_answer(nodes: list[Any]) -> str:
