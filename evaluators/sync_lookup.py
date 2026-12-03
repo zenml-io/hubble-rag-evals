@@ -5,13 +5,17 @@ from __future__ import annotations
 import re
 import textwrap
 from pathlib import Path
+from typing import Any
+
 from data.cohort import load_cohort_cases
+from evaluators.case_resolve import norm_question
 
 EVALUATORS = Path(__file__).resolve().parent
 RETRIEVAL = EVALUATORS / "retrieval.py"
 CITATION_GROUNDED = EVALUATORS / "citation_grounded.py"
 ANSWER_CORRECT = EVALUATORS / "answer_correct.py"
 ABSTENTION = EVALUATORS / "abstention.py"
+CASE_RESOLVE = EVALUATORS / "case_resolve.py"
 KEYWORD_MATCH = EVALUATORS / "keyword_match.py"
 
 
@@ -25,6 +29,21 @@ def _replace_block(path: Path, start: str, end: str, block: str) -> None:
     text = text[:i] + block + text[j:]
     path.write_text(text, encoding="utf-8")
     print(f"Updated {path}")
+
+
+def _case_resolve_embed_block() -> str:
+    source = CASE_RESOLVE.read_text(encoding="utf-8")
+    source = re.sub(r'^"""[\s\S]*?"""\n+', "", source, count=1)
+    source = re.sub(r"^from __future__ import annotations\n+", "", source, count=1)
+    for prefix in (
+        "import json\n",
+        "from pathlib import Path\n",
+        "from typing import Any\n\n",
+        "from kitaru.task.evaluator import SessionView\n\n",
+    ):
+        source = source.replace(prefix, "", 1)
+    body = textwrap.dedent(source).strip() + "\n"
+    return f"# CASE_RESOLVE_START\n{body}# CASE_RESOLVE_END"
 
 
 def _keyword_match_block() -> str:
@@ -48,6 +67,27 @@ def _answer_text_keywords(case: dict[str, Any]) -> list[str] | None:
 
 def main() -> None:
     cases = load_cohort_cases()
+
+    question_to_case = {
+        norm_question(case["question"]): case["case_id"] for case in cases
+    }
+    q_lines = ",\n    ".join(
+        f"{key!r}: {case_id!r}" for key, case_id in sorted(question_to_case.items())
+    )
+    question_block = (
+        "# COHORT_QUESTION_TO_CASE_START\n"
+        f"COHORT_QUESTION_TO_CASE: dict[str, str] = {{\n    {q_lines}\n}}\n"
+        "# COHORT_QUESTION_TO_CASE_END"
+    )
+    _replace_block(
+        CASE_RESOLVE,
+        "# COHORT_QUESTION_TO_CASE_START",
+        "# COHORT_QUESTION_TO_CASE_END",
+        question_block,
+    )
+    case_resolve_embed = _case_resolve_embed_block()
+    for path in (RETRIEVAL, CITATION_GROUNDED, ANSWER_CORRECT, ABSTENTION):
+        _replace_block(path, "# CASE_RESOLVE_START", "# CASE_RESOLVE_END", case_resolve_embed)
 
     lookup = {case["case_id"]: case.get("expected_passage_id") for case in cases}
     items = ",\n    ".join(f'"{key}": {value!r}' for key, value in lookup.items())
