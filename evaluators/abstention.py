@@ -10,8 +10,6 @@ from typing import Any
 from kitaru.api_models.v1.evaluation import EvaluationResult
 from kitaru.task.evaluator import SessionView
 
-LLM_NODE_NAME = "ChatOpenAI"
-
 # COHORT_UNANSWERABLE_START
 COHORT_UNANSWERABLE: frozenset[str] = frozenset({
     'unanswerable-cycle-deadline',
@@ -179,10 +177,24 @@ def _unanswerable_ids(cohort_path: str | None) -> frozenset[str]:
     return COHORT_UNANSWERABLE
 
 
+def _content_text(content: Any) -> str:
+    if isinstance(content, str):
+        return content.strip()
+    if isinstance(content, list):
+        parts = [
+            block if isinstance(block, str) else str(block.get("text", ""))
+            for block in content
+            if isinstance(block, str)
+            or (isinstance(block, dict) and block.get("type") == "text")
+        ]
+        return "".join(parts).strip()
+    return ""
+
+
 def _final_answer(nodes: list[Any]) -> str:
     answer = ""
     for node in nodes:
-        if node.node_type != "llm_call" or node.name != LLM_NODE_NAME:
+        if node.node_type != "llm_call":
             continue
         outputs = node.outputs if isinstance(node.outputs, dict) else {}
         generations = outputs.get("generations") or []
@@ -193,9 +205,9 @@ def _final_answer(nodes: list[Any]) -> str:
                 if not isinstance(gen, dict):
                     continue
                 message = gen.get("message") or {}
-                content = message.get("content")
-                if isinstance(content, str) and content.strip():
-                    answer = content.strip()
+                text = _content_text(message.get("content"))
+                if text:
+                    answer = text
     return answer
 
 
