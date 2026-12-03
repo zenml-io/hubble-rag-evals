@@ -52,13 +52,19 @@ COHORT_LOOKUP: dict[str, str | None] = {
     "46c01129-52ec-430a-a3df-7996a00258ab": 'fcb52c0b9ce7e1aa',
     "b684a7c3-71b4-4724-9240-5105a4135e19": 'c1f6fbd5e4cb928c',
     "e2c92ca0-68be-47b1-9d8f-462585f86af7": '3dacf196fb39adfc',
-    "unanswerable-reentry-date": None,
+    "unanswerable-reentry-date": '41311314c93f39ae',
     "unanswerable-last-week-observation": None,
     "unanswerable-safe-mode-now": None,
     "unanswerable-images-this-month": None,
     "unanswerable-cycle-deadline": None
 }
 # COHORT_LOOKUP_END
+
+# COHORT_ACCEPTED_START
+COHORT_ACCEPTED: dict[str, list[str]] = {
+    "41260b23-74aa-48b2-900d-0018cffd6b81": ['9a8af5e43835a0b7']
+}
+# COHORT_ACCEPTED_END
 
 # CASE_RESOLVE_START
 # COHORT_QUESTION_TO_CASE_START
@@ -197,6 +203,29 @@ def _answer_key(cohort_path: str | None) -> dict[str, str | None]:
     return COHORT_LOOKUP
 
 
+def _accepted_passage_ids(
+    case_id: str, cohort_path: str | None
+) -> list[str]:
+    if cohort_path:
+        path = Path(cohort_path)
+        with path.open(encoding="utf-8") as handle:
+            payload: dict[str, Any] = json.load(handle)
+        for case in payload["cases"]:
+            if case["case_id"] == case_id:
+                extra = case.get("accepted_passage_ids") or []
+                return [str(item) for item in extra]
+        return []
+    return list(COHORT_ACCEPTED.get(case_id, []))
+
+
+def _target_passage_ids(
+    expected: str, case_id: str, cohort_path: str | None
+) -> list[str]:
+    targets = [expected]
+    targets.extend(_accepted_passage_ids(case_id, cohort_path))
+    return targets
+
+
 def _search_passage_ids(nodes: list[Any], *, tool_name: str = SEARCH_TOOL) -> list[str]:
     ids: list[str] = []
     for node in nodes:
@@ -219,17 +248,20 @@ def _search_passage_ids(nodes: list[Any], *, tool_name: str = SEARCH_TOOL) -> li
 
 
 def _metrics(
-    returned: list[str], expected: str, *, k: int
-) -> tuple[bool, float, int | None]:
-    expected_norm = expected.lower()
-    rank: int | None = None
+    returned: list[str], targets: list[str], *, k: int
+) -> tuple[bool, float, int | None, str | None]:
+    target_norm = {item.lower() for item in targets}
+    best_rank: int | None = None
+    best_id: str | None = None
     for index, passage_id in enumerate(returned, start=1):
-        if passage_id.lower() == expected_norm:
-            rank = index
-            break
-    recall = rank is not None and rank <= k
-    mrr = 0.0 if rank is None else 1.0 / rank
-    return recall, mrr, rank
+        if passage_id.lower() not in target_norm:
+            continue
+        if best_rank is None or index < best_rank:
+            best_rank = index
+            best_id = passage_id
+    recall = best_rank is not None and best_rank <= k
+    mrr = 0.0 if best_rank is None else 1.0 / best_rank
+    return recall, mrr, best_rank, best_id
 
 
 def evaluate(session: SessionView, **params: Any) -> list[EvaluationResult]:
@@ -267,16 +299,20 @@ def evaluate(session: SessionView, **params: Any) -> list[EvaluationResult]:
 
     k = int(params.get("k", DEFAULT_K))
     returned = _search_passage_ids(session.nodes)
-    recall, mrr, rank = _metrics(returned, expected, k=k)
+    cohort_path = params.get("cohort_path")
+    targets = _target_passage_ids(expected, case_id, cohort_path)
+    recall, mrr, rank, matched_id = _metrics(returned, targets, k=k)
 
     rank_text = "not in results" if rank is None else str(rank)
+    target_text = ", ".join(targets)
+    match_text = matched_id or "none"
     return [
         EvaluationResult(
             name="recall_at_5",
             score=recall,
             passed=recall,
             explanation=(
-                f"expected {expected} at rank {rank_text} "
+                f"targets [{target_text}] matched {match_text} at rank {rank_text} "
                 f"among {len(returned)} result(s); k={k}"
             ),
         ),
@@ -284,6 +320,9 @@ def evaluate(session: SessionView, **params: Any) -> list[EvaluationResult]:
             name="mrr",
             score=mrr,
             passed=mrr >= (1.0 / k),
-            explanation=f"expected {expected} at rank {rank_text}",
+            explanation=(
+                f"best target rank {rank_text} (matched {match_text}; "
+                f"targets [{target_text}])"
+            ),
         ),
     ]

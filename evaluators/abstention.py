@@ -15,7 +15,6 @@ COHORT_UNANSWERABLE: frozenset[str] = frozenset({
     'unanswerable-cycle-deadline',
     'unanswerable-images-this-month',
     'unanswerable-last-week-observation',
-    'unanswerable-reentry-date',
     'unanswerable-safe-mode-now'
 })
 # COHORT_UNANSWERABLE_END

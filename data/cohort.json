@@ -324,6 +324,9 @@
       "question": "Following the Columbia disaster and the 2004 Vision for Space Exploration, in what year did NASA end the Space Shuttle’s 30-year run?",
       "expected_answer": "2011",
       "expected_passage_id": "b1878e5581376e1b",
+      "accepted_passage_ids": [
+        "9a8af5e43835a0b7"
+      ],
       "category": "false_miss",
       "reason": "Gold passage not in top 5, but expected answer text appears verbatim in a different returned passage.",
       "answer_keywords": [
@@ -395,12 +398,13 @@
     {
       "case_id": "unanswerable-reentry-date",
       "question": "When is Hubble expected to re-enter Earth's atmosphere?",
-      "expected_answer": "not found in the documents",
-      "expected_passage_id": null,
-      "category": "unanswerable",
-      "reason": "Future deorbit forecast is outside this static mission-history corpus.",
-      "corpus_risk": "medium",
-      "corpus_note": "Mentions end-of-mission and Shuttle re-entry context, but not Hubble's atmospheric re-entry schedule."
+      "expected_answer": "2036",
+      "expected_passage_id": "41311314c93f39ae",
+      "category": "truncation_miss",
+      "reason": "Relabeled answerable: same passage as 2855e462 (Goddard 2016 estimate — 2036 most probable, 2028 worst case). Vague wording was wrongly marked unanswerable.",
+      "answer_keywords": [
+        "2036"
+      ]
     },
     {
       "case_id": "unanswerable-last-week-observation",

@@ -98,6 +98,28 @@ def main() -> None:
     )
     _replace_block(RETRIEVAL, "# COHORT_LOOKUP_START", "# COHORT_LOOKUP_END", retrieval_block)
 
+    accepted = {
+        case["case_id"]: list(case["accepted_passage_ids"])
+        for case in cases
+        if case.get("accepted_passage_ids")
+    }
+    if accepted:
+        acc_items = ",\n    ".join(
+            f'"{key}": {repr(value)}' for key, value in sorted(accepted.items())
+        )
+        accepted_body = f"COHORT_ACCEPTED: dict[str, list[str]] = {{\n    {acc_items}\n}}\n"
+    else:
+        accepted_body = "COHORT_ACCEPTED: dict[str, list[str]] = {}\n"
+    accepted_block = (
+        "# COHORT_ACCEPTED_START\n" + accepted_body + "# COHORT_ACCEPTED_END"
+    )
+    _replace_block(
+        RETRIEVAL,
+        "# COHORT_ACCEPTED_START",
+        "# COHORT_ACCEPTED_END",
+        accepted_block,
+    )
+
     passage_keywords = {
         case["case_id"]: kw
         for case in cases
