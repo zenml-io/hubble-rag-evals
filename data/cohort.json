@@ -377,11 +377,10 @@
       "expected_answer": "A spherical aberration in the primary mirror",
       "expected_passage_id": "c1f6fbd5e4cb928c",
       "category": "general_knowledge",
-      "reason": "Prior expected_passage_id (b0148ee…) is a corrupted FIRST LIGHT caption with no aberration text; remapped to Allen Committee passage c1f6fbd5…",
+      "reason": "Prior expected_passage_id (b0148ee…) is a corrupted FIRST LIGHT caption with no aberration text; remapped to Allen Committee passage c1f6fbd5…. answer_keywords only require spherical aberration (primary mirror is in the question).",
       "original_passage_id": "b0148ee1853ddf62",
       "answer_keywords": [
-        "spherical aberration",
-        "primary mirror"
+        "spherical aberration"
       ]
     },
     {
