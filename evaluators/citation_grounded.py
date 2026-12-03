@@ -103,27 +103,44 @@ def _expected_passage_skipped(cohort_path: str | None, case_id: str) -> bool:
     return case_id not in COHORT_KEYWORDS
 
 
+# KEYWORD_MATCH_START
+import re
+
+
+def norm_text(text: str) -> str:
+    """Casefold and normalize curly apostrophes."""
+
+    return text.replace("\u2019", "'").replace("\u2018", "'").casefold()
+
+
+def keyword_item_matches(haystack: str, item: str) -> bool:
+    """True if any ``|`` alternative appears in haystack as a whole phrase."""
+
+    text = norm_text(haystack)
+    for alt in item.split("|"):
+        phrase = norm_text(alt.strip())
+        if not phrase:
+            continue
+        pattern = re.compile(r"(?<!\w)" + re.escape(phrase) + r"(?!\w)")
+        if pattern.search(text):
+            return True
+    return False
+
+
+def text_contains_all_keywords(text: str, answer_keywords: list[str]) -> bool:
+    return all(keyword_item_matches(text, item) for item in answer_keywords)
+
+
+def passage_supports_answer(passage_text: str, answer_keywords: list[str]) -> bool:
+    return text_contains_all_keywords(passage_text, answer_keywords)
+# KEYWORD_MATCH_END
+
+
 def cited_passage_ids(answer: str) -> list[str]:
     match = SOURCES_LINE.search(answer.strip())
     if not match:
         return []
     return [item.lower() for item in PASSAGE_ID.findall(match.group(1))]
-
-
-def _norm_text(text: str) -> str:
-    return text.replace("\u2019", "'").replace("\u2018", "'").casefold()
-
-
-def _keyword_item_in_passage(passage_text: str, item: str) -> bool:
-    haystack = _norm_text(passage_text)
-    for alt in item.split("|"):
-        if _norm_text(alt.strip()) in haystack:
-            return True
-    return False
-
-
-def passage_supports_answer(passage_text: str, answer_keywords: list[str]) -> bool:
-    return all(_keyword_item_in_passage(passage_text, item) for item in answer_keywords)
 
 
 def _tool_output_content(outputs: Any) -> str | None:

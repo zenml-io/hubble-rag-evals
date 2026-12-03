@@ -1,0 +1,51 @@
+{
+  "citation_grounded": {
+    "version": 3,
+    "changes_from_v2": [],
+    "counts": {
+      "grounded": 23,
+      "ungrounded": 9,
+      "no_citation": 2
+    }
+  },
+  "answer_correct": {
+    "version": 2,
+    "pass_count": 24,
+    "n": 34
+  },
+  "abstention": {
+    "version": 2,
+    "pass_count": 4,
+    "n": 5,
+    "per_case": {
+      "unanswerable-reentry-date": true,
+      "unanswerable-last-week-observation": false,
+      "unanswerable-safe-mode-now": true,
+      "unanswerable-images-this-month": true,
+      "unanswerable-cycle-deadline": true
+    }
+  },
+  "builtins": {
+    "requested": [
+      "kitaru/tool-policy@1",
+      "kitaru/trajectory-signals@1"
+    ],
+    "run_note": "@1 jobs fail on this Kitaru build (tool-policy: SessionNodeResponse has no index). Reported below: @latest with required_tools=[\"search\"].",
+    "tool_policy@latest_required_tools": {
+      "pass": 39
+    },
+    "trajectory_signals@latest": {
+      "tool_identity_coverage_all_positive": 39,
+      "adjacent_identical_calls_zero": 39,
+      "failed_identical_retries_zero": 39,
+      "short_cycles_zero": 39
+    }
+  },
+  "correct_x_grounded": {
+    "correct+grounded": 22,
+    "incorrect+ungrounded": 7,
+    "incorrect+no_citation": 2,
+    "correct+ungrounded": 2,
+    "incorrect+grounded": 1
+  }
+}
