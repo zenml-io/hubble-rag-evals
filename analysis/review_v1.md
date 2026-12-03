@@ -2,6 +2,8 @@
 
 Recorded **hubble-mission-ops** v1 (naive retriever). Cohort `hubble-v1-baseline@1` — **39** sessions.
 
+Final v2/v3 comparison runs (`hubble-v2-final`, `hubble-v3-final`) used **answer_correct@v5** and **citation_grounded@v5** (before the spherical-aberration keyword trim); newer evaluator versions apply to future runs only.
+
 Facts only; correctness judgments left blank for human review.
 
 ## anchor (1)
@@ -643,7 +645,7 @@ Sources: [0748430b20d4c32c]
   - 0748430b20d4c32c: yes
 - **Expected answer:** Space Shuttle Discovery
 - **Expected passage ID:** e9f46227d68c4344
-- **My notes:**
+- **My notes:** retrieval@7+ scores each search call separately (v3 replay #0123 had gold at rank 1 in search 2; flat concatenation had wrongly scored MRR 0.17).
 
 ### `41260b23-74aa-48b2-900d-0018cffd6b81`
 
@@ -736,7 +738,7 @@ Sources: [c1f6fbd5e4cb928c] [ac951dbaabb51de8]
   - ac951dbaabb51de8: yes
 - **Expected answer:** A spherical aberration in the primary mirror
 - **Expected passage ID:** b0148ee1853ddf62
-- **My notes:**
+- **My notes:** v3 session #0114 said "main mirror" (not "primary mirror") and failed answer_correct; keywords trimmed to spherical aberration only.
 
 ### `e0d6de11-f7c8-4f03-b59a-0f655f468051`
 

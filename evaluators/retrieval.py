@@ -226,8 +226,24 @@ def _target_passage_ids(
     return targets
 
 
-def _search_passage_ids(nodes: list[Any], *, tool_name: str = SEARCH_TOOL) -> list[str]:
+def _passage_ids_from_search_output(content: str) -> list[str]:
+    try:
+        payload = json.loads(content)
+    except json.JSONDecodeError:
+        return []
     ids: list[str] = []
+    for item in payload.get("passages") or []:
+        if isinstance(item, dict) and "id" in item:
+            ids.append(str(item["id"]))
+    return ids
+
+
+def _search_passage_id_lists(
+    nodes: list[Any], *, tool_name: str = SEARCH_TOOL
+) -> list[list[str]]:
+    """One ranked id list per search tool call (not concatenated across calls)."""
+
+    calls: list[list[str]] = []
     for node in nodes:
         if node.node_type != "tool_call" or node.tool_name != tool_name:
             continue
@@ -237,31 +253,39 @@ def _search_passage_ids(nodes: list[Any], *, tool_name: str = SEARCH_TOOL) -> li
             content = outputs["payload"].get("content")
         if not isinstance(content, str):
             continue
-        try:
-            payload = json.loads(content)
-        except json.JSONDecodeError:
-            continue
-        for item in payload.get("passages") or []:
-            if isinstance(item, dict) and "id" in item:
-                ids.append(str(item["id"]))
-    return ids
+        ids = _passage_ids_from_search_output(content)
+        if ids:
+            calls.append(ids)
+    return calls
 
 
 def _metrics(
-    returned: list[str], targets: list[str], *, k: int
-) -> tuple[bool, float, int | None, str | None]:
+    search_calls: list[list[str]], targets: list[str], *, k: int
+) -> tuple[bool, float, int | None, str | None, int | None]:
+    """Recall if any target appears in top-k of any call; MRR from best rank across calls."""
+
     target_norm = {item.lower() for item in targets}
+    if not search_calls:
+        return False, 0.0, None, None, None
+
+    recall = False
     best_rank: int | None = None
     best_id: str | None = None
-    for index, passage_id in enumerate(returned, start=1):
-        if passage_id.lower() not in target_norm:
-            continue
-        if best_rank is None or index < best_rank:
-            best_rank = index
-            best_id = passage_id
-    recall = best_rank is not None and best_rank <= k
+    best_call: int | None = None
+
+    for call_index, returned in enumerate(search_calls, start=1):
+        for rank, passage_id in enumerate(returned, start=1):
+            if passage_id.lower() not in target_norm:
+                continue
+            if rank <= k:
+                recall = True
+            if best_rank is None or rank < best_rank:
+                best_rank = rank
+                best_id = passage_id
+                best_call = call_index
+
     mrr = 0.0 if best_rank is None else 1.0 / best_rank
-    return recall, mrr, best_rank, best_id
+    return recall, mrr, best_rank, best_id, best_call
 
 
 def evaluate(session: SessionView, **params: Any) -> list[EvaluationResult]:
@@ -298,22 +322,28 @@ def evaluate(session: SessionView, **params: Any) -> list[EvaluationResult]:
         ]
 
     k = int(params.get("k", DEFAULT_K))
-    returned = _search_passage_ids(session.nodes)
+    search_calls = _search_passage_id_lists(session.nodes)
     cohort_path = params.get("cohort_path")
     targets = _target_passage_ids(expected, case_id, cohort_path)
-    recall, mrr, rank, matched_id = _metrics(returned, targets, k=k)
+    recall, mrr, rank, matched_id, call_index = _metrics(search_calls, targets, k=k)
 
-    rank_text = "not in results" if rank is None else str(rank)
     target_text = ", ".join(targets)
     match_text = matched_id or "none"
+    n_calls = len(search_calls)
+    if rank is None:
+        locate = f"not in results across {n_calls} search call(s)"
+    elif n_calls == 1:
+        locate = f"found {match_text} at rank {rank} in search 1 of 1"
+    else:
+        locate = f"found {match_text} at rank {rank} in search {call_index} of {n_calls}"
+
     return [
         EvaluationResult(
             name="recall_at_5",
             score=recall,
             passed=recall,
             explanation=(
-                f"targets [{target_text}] matched {match_text} at rank {rank_text} "
-                f"among {len(returned)} result(s); k={k}"
+                f"targets [{target_text}]: {locate}; k={k}"
             ),
         ),
         EvaluationResult(
@@ -321,8 +351,7 @@ def evaluate(session: SessionView, **params: Any) -> list[EvaluationResult]:
             score=mrr,
             passed=mrr >= (1.0 / k),
             explanation=(
-                f"best target rank {rank_text} (matched {match_text}; "
-                f"targets [{target_text}])"
+                f"targets [{target_text}]: {locate}; best MRR {mrr:.6f}"
             ),
         ),
     ]
