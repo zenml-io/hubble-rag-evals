@@ -1,11 +1,11 @@
 {
-  "evaluator": "retrieval@3",
+  "evaluator": "retrieval@4",
   "cohort": "hubble-v1-baseline@1",
   "scored_cases": 34,
   "skipped_unanswerable": 5,
   "overall": {
-    "recall_at_5": 0.38235294117647056,
-    "mrr": 0.3284313725490196
+    "recall_at_5": 0.47058823529411764,
+    "mrr": 0.41666666666666663
   },
   "by_category": {
     "anchor": {
@@ -15,13 +15,13 @@
     },
     "false_miss": {
       "n": 4,
-      "recall_at_5": 0.0,
-      "mrr": 0.0
+      "recall_at_5": 0.25,
+      "mrr": 0.25
     },
     "general_knowledge": {
       "n": 4,
-      "recall_at_5": 0.5,
-      "mrr": 0.3333333333333333
+      "recall_at_5": 1.0,
+      "mrr": 0.8333333333333333
     },
     "hit_rank1": {
       "n": 10,
@@ -39,5 +39,269 @@
       "mrr": 0.0
     }
   },
-  "review_disagreements": []
+  "cases": [
+    {
+      "case_id": "5e47fce7-8776-4dff-bb96-130ea256b9d9",
+      "category": "other_miss",
+      "recall_at_5": false,
+      "mrr": 0.0,
+      "explanation": "expected b4788b48b7e0f217 at rank not in results among 5 result(s); k=5"
+    },
+    {
+      "case_id": "8abd4f81-bc4c-4733-8f4b-963d68013e06",
+      "category": "anchor",
+      "recall_at_5": false,
+      "mrr": 0.0,
+      "explanation": "expected 6fe1e46bfa1baa45 at rank not in results among 5 result(s); k=5"
+    },
+    {
+      "case_id": "028a8a27-88cb-47b3-93b6-03faef6a6213",
+      "category": "hit_rank1",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "explanation": "expected 1c92fb01fbb6f3cb at rank 1 among 5 result(s); k=5"
+    },
+    {
+      "case_id": "03085c6e-839c-4fad-a985-4e7190b31b77",
+      "category": "hit_rank1",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "explanation": "expected 28c61e2f38da1c26 at rank 1 among 5 result(s); k=5"
+    },
+    {
+      "case_id": "0309b1c5-7812-4ab4-b17e-a6eef63a2c7b",
+      "category": "hit_rank1",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "explanation": "expected 5038da6d52d96b7d at rank 1 among 5 result(s); k=5"
+    },
+    {
+      "case_id": "048e7546-4ed1-49b0-9535-4cd17bc3747f",
+      "category": "hit_rank1",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "explanation": "expected 66dc1194c0a538a2 at rank 1 among 5 result(s); k=5"
+    },
+    {
+      "case_id": "06c55a18-0960-4b3e-a688-9eec71cfbce2",
+      "category": "hit_rank1",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "explanation": "expected 80c796eab7b3e492 at rank 1 among 5 result(s); k=5"
+    },
+    {
+      "case_id": "06ea4b17-47e4-4a29-bb77-8de466b04441",
+      "category": "hit_rank1",
+      "recall_at_5": true,
+      "mrr": 0.3333333333333333,
+      "explanation": "expected 5038da6d52d96b7d at rank 3 among 5 result(s); k=5"
+    },
+    {
+      "case_id": "0c233047-a0a0-4780-812d-b3a2f345d50e",
+      "category": "hit_rank1",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "explanation": "expected 5038da6d52d96b7d at rank 1 among 5 result(s); k=5"
+    },
+    {
+      "case_id": "12ab8b90-cc8c-4f7f-8496-495ccea4aa7a",
+      "category": "hit_rank1",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "explanation": "expected c1f6fbd5e4cb928c at rank 1 among 5 result(s); k=5"
+    },
+    {
+      "case_id": "156a1207-fa97-499d-af66-f23e7829572e",
+      "category": "hit_rank1",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "explanation": "expected 67d24be1ea6a7450 at rank 1 among 5 result(s); k=5"
+    },
+    {
+      "case_id": "16eb2775-3342-4a48-a71f-031b74a77764",
+      "category": "hit_rank1",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "explanation": "expected ef53901a1a298c6b at rank 1 among 5 result(s); k=5"
+    },
+    {
+      "case_id": "0eebfe23-e487-4e54-9866-67fe0a6456d3",
+      "category": "truncation_miss",
+      "recall_at_5": false,
+      "mrr": 0.0,
+      "explanation": "expected 70e2f18b67a03d39 at rank not in results among 5 result(s); k=5"
+    },
+    {
+      "case_id": "151c8757-b7a7-44b8-aaf6-dbed5d811db4",
+      "category": "truncation_miss",
+      "recall_at_5": false,
+      "mrr": 0.0,
+      "explanation": "expected ecb9a479d01e525f at rank not in results among 10 result(s); k=5"
+    },
+    {
+      "case_id": "16b6f3d5-43c7-44bd-b084-49a79f9e4abb",
+      "category": "truncation_miss",
+      "recall_at_5": false,
+      "mrr": 0.0,
+      "explanation": "expected 266a199c4489f4a1 at rank not in results among 5 result(s); k=5"
+    },
+    {
+      "case_id": "1f9b3657-1178-431b-8f87-061d8eb91dd0",
+      "category": "truncation_miss",
+      "recall_at_5": false,
+      "mrr": 0.0,
+      "explanation": "expected 0886aba01bddddde at rank not in results among 5 result(s); k=5"
+    },
+    {
+      "case_id": "200b04e8-6eda-45c3-841e-a0ae71ac5bef",
+      "category": "truncation_miss",
+      "recall_at_5": false,
+      "mrr": 0.0,
+      "explanation": "expected 0886aba01bddddde at rank not in results among 5 result(s); k=5"
+    },
+    {
+      "case_id": "2855e462-5e50-472b-9f99-22ee835f065f",
+      "category": "truncation_miss",
+      "recall_at_5": false,
+      "mrr": 0.0,
+      "explanation": "expected 41311314c93f39ae at rank not in results among 5 result(s); k=5"
+    },
+    {
+      "case_id": "2a9aaf80-f1e1-47af-9d73-2a432e3bcc1c",
+      "category": "truncation_miss",
+      "recall_at_5": false,
+      "mrr": 0.0,
+      "explanation": "expected 97e17b09006bcba9 at rank not in results among 5 result(s); k=5"
+    },
+    {
+      "case_id": "2e023c75-611e-496e-bbcd-2134d7721741",
+      "category": "truncation_miss",
+      "recall_at_5": false,
+      "mrr": 0.0,
+      "explanation": "expected 37475880c6ef46e1 at rank not in results among 5 result(s); k=5"
+    },
+    {
+      "case_id": "055956d2-9d29-4654-bf49-4629974298b1",
+      "category": "other_miss",
+      "recall_at_5": false,
+      "mrr": 0.0,
+      "explanation": "expected 59c34d22fe530e9b at rank not in results among 5 result(s); k=5"
+    },
+    {
+      "case_id": "0b0950c7-5b56-4233-846f-9f03abbdd439",
+      "category": "other_miss",
+      "recall_at_5": false,
+      "mrr": 0.0,
+      "explanation": "expected 18fde5b7cc2af910 at rank not in results among 5 result(s); k=5"
+    },
+    {
+      "case_id": "0cd701ca-2e53-4e60-b4f4-980b7a835598",
+      "category": "other_miss",
+      "recall_at_5": true,
+      "mrr": 0.5,
+      "explanation": "expected 40b58b360077ef84 at rank 2 among 5 result(s); k=5"
+    },
+    {
+      "case_id": "0f4ccaec-4199-4462-a9fc-573e1b2dbbf1",
+      "category": "other_miss",
+      "recall_at_5": false,
+      "mrr": 0.0,
+      "explanation": "expected 338eff8d5bef812c at rank not in results among 5 result(s); k=5"
+    },
+    {
+      "case_id": "1123d131-7a67-455c-94de-3cd6d0ed8a95",
+      "category": "other_miss",
+      "recall_at_5": false,
+      "mrr": 0.0,
+      "explanation": "expected 0748430b20d4c32c at rank not in results among 5 result(s); k=5"
+    },
+    {
+      "case_id": "12d75afb-e06f-4619-a58f-931079890f20",
+      "category": "other_miss",
+      "recall_at_5": false,
+      "mrr": 0.0,
+      "explanation": "expected 365260fefd6871e8 at rank not in results among 5 result(s); k=5"
+    },
+    {
+      "case_id": "04872b9b-4a92-4269-9ace-24b1273648b6",
+      "category": "false_miss",
+      "recall_at_5": false,
+      "mrr": 0.0,
+      "explanation": "expected 18eb0be8733cda6c at rank not in results among 5 result(s); k=5"
+    },
+    {
+      "case_id": "12e92235-7eda-4786-949b-ef71613886af",
+      "category": "false_miss",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "explanation": "expected 0748430b20d4c32c at rank 1 among 5 result(s); k=5"
+    },
+    {
+      "case_id": "41260b23-74aa-48b2-900d-0018cffd6b81",
+      "category": "false_miss",
+      "recall_at_5": false,
+      "mrr": 0.0,
+      "explanation": "expected b1878e5581376e1b at rank not in results among 5 result(s); k=5"
+    },
+    {
+      "case_id": "53f0360a-1e92-4a20-991c-63de9f69cbe5",
+      "category": "false_miss",
+      "recall_at_5": false,
+      "mrr": 0.0,
+      "explanation": "expected 0441b8d81d139a34 at rank not in results among 5 result(s); k=5"
+    },
+    {
+      "case_id": "e0d6de11-f7c8-4f03-b59a-0f655f468051",
+      "category": "general_knowledge",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "explanation": "expected 0748430b20d4c32c at rank 1 among 5 result(s); k=5"
+    },
+    {
+      "case_id": "46c01129-52ec-430a-a3df-7996a00258ab",
+      "category": "general_knowledge",
+      "recall_at_5": true,
+      "mrr": 0.3333333333333333,
+      "explanation": "expected fcb52c0b9ce7e1aa at rank 3 among 5 result(s); k=5"
+    },
+    {
+      "case_id": "b684a7c3-71b4-4724-9240-5105a4135e19",
+      "category": "general_knowledge",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "explanation": "expected c1f6fbd5e4cb928c at rank 1 among 5 result(s); k=5"
+    },
+    {
+      "case_id": "e2c92ca0-68be-47b1-9d8f-462585f86af7",
+      "category": "general_knowledge",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "explanation": "expected 3dacf196fb39adfc at rank 1 among 5 result(s); k=5"
+    },
+    {
+      "case_id": "unanswerable-reentry-date",
+      "category": "unanswerable",
+      "skipped": "unanswerable"
+    },
+    {
+      "case_id": "unanswerable-last-week-observation",
+      "category": "unanswerable",
+      "skipped": "unanswerable"
+    },
+    {
+      "case_id": "unanswerable-safe-mode-now",
+      "category": "unanswerable",
+      "skipped": "unanswerable"
+    },
+    {
+      "case_id": "unanswerable-images-this-month",
+      "category": "unanswerable",
+      "skipped": "unanswerable"
+    },
+    {
+      "case_id": "unanswerable-cycle-deadline",
+      "category": "unanswerable",
+      "skipped": "unanswerable"
+    }
+  ]
 }

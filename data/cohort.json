@@ -8,7 +8,11 @@
       "expected_answer": "Ultraviolet and visible light",
       "expected_passage_id": "b4788b48b7e0f217",
       "category": "other_miss",
-      "reason": "Gold passage not in top 5; answer within truncation (token unknown) and answer text absent from returned passages."
+      "reason": "Gold passage not in top 5; answer within truncation (token unknown) and answer text absent from returned passages.",
+      "answer_keywords": [
+        "ultraviolet",
+        "visible"
+      ]
     },
     {
       "case_id": "8abd4f81-bc4c-4733-8f4b-963d68013e06",
@@ -16,7 +20,10 @@
       "expected_answer": "The Cosmic Origins Spectrograph (COS)",
       "expected_passage_id": "6fe1e46bfa1baa45",
       "category": "anchor",
-      "reason": "Anchor: SM4 spectrograph (COS); gold at rank 5 with misleading STIS passages in top 5."
+      "reason": "Anchor: SM4 spectrograph (COS); gold at rank 5 with misleading STIS passages in top 5.",
+      "answer_keywords": [
+        "COS|Cosmic Origins Spectrograph"
+      ]
     },
     {
       "case_id": "028a8a27-88cb-47b3-93b6-03faef6a6213",
@@ -24,7 +31,10 @@
       "expected_answer": "4096 by 2048 pixels",
       "expected_passage_id": "1c92fb01fbb6f3cb",
       "category": "hit_rank1",
-      "reason": "Naive dense search ranks the gold passage #1."
+      "reason": "Naive dense search ranks the gold passage #1.",
+      "answer_keywords": [
+        "4096 by 2048"
+      ]
     },
     {
       "case_id": "03085c6e-839c-4fad-a985-4e7190b31b77",
@@ -32,7 +42,11 @@
       "expected_answer": "The Homewood Campus of Johns Hopkins University in Baltimore, Maryland",
       "expected_passage_id": "28c61e2f38da1c26",
       "category": "hit_rank1",
-      "reason": "Naive dense search ranks the gold passage #1."
+      "reason": "Naive dense search ranks the gold passage #1.",
+      "answer_keywords": [
+        "Johns Hopkins",
+        "Homewood"
+      ]
     },
     {
       "case_id": "0309b1c5-7812-4ab4-b17e-a6eef63a2c7b",
@@ -40,7 +54,11 @@
       "expected_answer": "To prevent instrument heat from swamping faint infrared signals",
       "expected_passage_id": "5038da6d52d96b7d",
       "category": "hit_rank1",
-      "reason": "Naive dense search ranks the gold passage #1."
+      "reason": "Naive dense search ranks the gold passage #1.",
+      "answer_keywords": [
+        "heat"
+      ],
+      "keyword_check": "weak"
     },
     {
       "case_id": "048e7546-4ed1-49b0-9535-4cd17bc3747f",
@@ -48,7 +66,10 @@
       "expected_answer": "Less than five percent",
       "expected_passage_id": "66dc1194c0a538a2",
       "category": "hit_rank1",
-      "reason": "Naive dense search ranks the gold passage #1."
+      "reason": "Naive dense search ranks the gold passage #1.",
+      "answer_keywords": [
+        "five percent"
+      ]
     },
     {
       "case_id": "06c55a18-0960-4b3e-a688-9eec71cfbce2",
@@ -56,7 +77,10 @@
       "expected_answer": "The Advanced Camera for Surveys (ACS)",
       "expected_passage_id": "80c796eab7b3e492",
       "category": "hit_rank1",
-      "reason": "Naive dense search ranks the gold passage #1."
+      "reason": "Naive dense search ranks the gold passage #1.",
+      "answer_keywords": [
+        "ACS|Advanced Camera for Surveys"
+      ]
     },
     {
       "case_id": "06ea4b17-47e4-4a29-bb77-8de466b04441",
@@ -64,7 +88,10 @@
       "expected_answer": "A cryogenically cooled infrared instrument",
       "expected_passage_id": "5038da6d52d96b7d",
       "category": "hit_rank1",
-      "reason": "Naive dense search ranks the gold passage #1."
+      "reason": "Naive dense search ranks the gold passage #1.",
+      "answer_keywords": [
+        "cryogenically cooled"
+      ]
     },
     {
       "case_id": "0c233047-a0a0-4780-812d-b3a2f345d50e",
@@ -72,7 +99,10 @@
       "expected_answer": "Spherical aberration",
       "expected_passage_id": "5038da6d52d96b7d",
       "category": "hit_rank1",
-      "reason": "Naive dense search ranks the gold passage #1."
+      "reason": "Naive dense search ranks the gold passage #1.",
+      "answer_keywords": [
+        "spherical aberration"
+      ]
     },
     {
       "case_id": "12ab8b90-cc8c-4f7f-8496-495ccea4aa7a",
@@ -80,7 +110,10 @@
       "expected_answer": "Hughes Danbury Optical Systems Inc",
       "expected_passage_id": "c1f6fbd5e4cb928c",
       "category": "hit_rank1",
-      "reason": "Naive dense search ranks the gold passage #1."
+      "reason": "Naive dense search ranks the gold passage #1.",
+      "answer_keywords": [
+        "Hughes Danbury"
+      ]
     },
     {
       "case_id": "156a1207-fa97-499d-af66-f23e7829572e",
@@ -88,7 +121,10 @@
       "expected_answer": "More than four-fifths (over 80%)",
       "expected_passage_id": "67d24be1ea6a7450",
       "category": "hit_rank1",
-      "reason": "Naive dense search ranks the gold passage #1."
+      "reason": "Naive dense search ranks the gold passage #1.",
+      "answer_keywords": [
+        "four-fifths"
+      ]
     },
     {
       "case_id": "16eb2775-3342-4a48-a71f-031b74a77764",
@@ -96,7 +132,10 @@
       "expected_answer": "NASA Administrator Sean O'Keefe",
       "expected_passage_id": "ef53901a1a298c6b",
       "category": "hit_rank1",
-      "reason": "Naive dense search ranks the gold passage #1."
+      "reason": "Naive dense search ranks the gold passage #1.",
+      "answer_keywords": [
+        "O'Keefe"
+      ]
     },
     {
       "case_id": "0eebfe23-e487-4e54-9866-67fe0a6456d3",
@@ -104,7 +143,10 @@
       "expected_answer": "A highly elliptical orbit",
       "expected_passage_id": "70e2f18b67a03d39",
       "category": "truncation_miss",
-      "reason": "Gold passage not in top 5; answer starts at token 707 (≥ 512 truncation window)."
+      "reason": "Gold passage not in top 5; answer starts at token 707 (≥ 512 truncation window).",
+      "answer_keywords": [
+        "highly elliptical"
+      ]
     },
     {
       "case_id": "151c8757-b7a7-44b8-aaf6-dbed5d811db4",
@@ -112,7 +154,10 @@
       "expected_answer": "Panchromatic Hubble Andromeda Treasury (PHAT)",
       "expected_passage_id": "ecb9a479d01e525f",
       "category": "truncation_miss",
-      "reason": "Gold passage not in top 5; answer starts at token 727 (≥ 512 truncation window)."
+      "reason": "Gold passage not in top 5; answer starts at token 727 (≥ 512 truncation window).",
+      "answer_keywords": [
+        "PHAT|Panchromatic Hubble Andromeda Treasury"
+      ]
     },
     {
       "case_id": "16b6f3d5-43c7-44bd-b084-49a79f9e4abb",
@@ -120,7 +165,10 @@
       "expected_answer": "Frank J. Cepollina",
       "expected_passage_id": "266a199c4489f4a1",
       "category": "truncation_miss",
-      "reason": "Gold passage not in top 5; answer starts at token 619 (≥ 512 truncation window)."
+      "reason": "Gold passage not in top 5; answer starts at token 619 (≥ 512 truncation window).",
+      "answer_keywords": [
+        "Cepollina"
+      ]
     },
     {
       "case_id": "1f9b3657-1178-431b-8f87-061d8eb91dd0",
@@ -128,7 +176,10 @@
       "expected_answer": "Six months",
       "expected_passage_id": "0886aba01bddddde",
       "category": "truncation_miss",
-      "reason": "Gold passage not in top 5; answer starts at token 683 (≥ 512 truncation window)."
+      "reason": "Gold passage not in top 5; answer starts at token 683 (≥ 512 truncation window).",
+      "answer_keywords": [
+        "six months|6 months"
+      ]
     },
     {
       "case_id": "200b04e8-6eda-45c3-841e-a0ae71ac5bef",
@@ -136,7 +187,10 @@
       "expected_answer": "Ed Weiler",
       "expected_passage_id": "0886aba01bddddde",
       "category": "truncation_miss",
-      "reason": "Gold passage not in top 5; answer starts at token 697 (≥ 512 truncation window)."
+      "reason": "Gold passage not in top 5; answer starts at token 697 (≥ 512 truncation window).",
+      "answer_keywords": [
+        "Weiler"
+      ]
     },
     {
       "case_id": "2855e462-5e50-472b-9f99-22ee835f065f",
@@ -144,7 +198,10 @@
       "expected_answer": "2036",
       "expected_passage_id": "41311314c93f39ae",
       "category": "truncation_miss",
-      "reason": "Gold passage not in top 5; answer starts at token 701 (≥ 512 truncation window)."
+      "reason": "Gold passage not in top 5; answer starts at token 701 (≥ 512 truncation window).",
+      "answer_keywords": [
+        "2036"
+      ]
     },
     {
       "case_id": "2a9aaf80-f1e1-47af-9d73-2a432e3bcc1c",
@@ -152,7 +209,10 @@
       "expected_answer": "Rate Sensor Units",
       "expected_passage_id": "97e17b09006bcba9",
       "category": "truncation_miss",
-      "reason": "Gold passage not in top 5; answer starts at token 678 (≥ 512 truncation window)."
+      "reason": "Gold passage not in top 5; answer starts at token 678 (≥ 512 truncation window).",
+      "answer_keywords": [
+        "Rate Sensor Units"
+      ]
     },
     {
       "case_id": "2e023c75-611e-496e-bbcd-2134d7721741",
@@ -160,7 +220,10 @@
       "expected_answer": "Betelgeuse",
       "expected_passage_id": "37475880c6ef46e1",
       "category": "truncation_miss",
-      "reason": "Gold passage not in top 5; answer starts at token 591 (≥ 512 truncation window)."
+      "reason": "Gold passage not in top 5; answer starts at token 591 (≥ 512 truncation window).",
+      "answer_keywords": [
+        "Betelgeuse"
+      ]
     },
     {
       "case_id": "055956d2-9d29-4654-bf49-4629974298b1",
@@ -168,7 +231,10 @@
       "expected_answer": "Ensuring that HST data were properly calibrated",
       "expected_passage_id": "59c34d22fe530e9b",
       "category": "other_miss",
-      "reason": "Gold passage not in top 5; answer within truncation (token unknown) and answer text absent from returned passages."
+      "reason": "Gold passage not in top 5; answer within truncation (token unknown) and answer text absent from returned passages.",
+      "answer_keywords": [
+        "calibrated"
+      ]
     },
     {
       "case_id": "0b0950c7-5b56-4233-846f-9f03abbdd439",
@@ -176,7 +242,10 @@
       "expected_answer": "A bed of 138 titanium rods",
       "expected_passage_id": "18fde5b7cc2af910",
       "category": "other_miss",
-      "reason": "Gold passage not in top 5; answer within truncation (token 168) and answer text absent from returned passages."
+      "reason": "Gold passage not in top 5; answer within truncation (token 168) and answer text absent from returned passages.",
+      "answer_keywords": [
+        "titanium rods"
+      ]
     },
     {
       "case_id": "0cd701ca-2e53-4e60-b4f4-980b7a835598",
@@ -184,7 +253,11 @@
       "expected_answer": "Power control units and the solar arrays",
       "expected_passage_id": "40b58b360077ef84",
       "category": "other_miss",
-      "reason": "Gold passage not in top 5; answer within truncation (token 463) and answer text absent from returned passages."
+      "reason": "Gold passage not in top 5; answer within truncation (token 463) and answer text absent from returned passages.",
+      "answer_keywords": [
+        "solar arrays",
+        "power control units"
+      ]
     },
     {
       "case_id": "0f4ccaec-4199-4462-a9fc-573e1b2dbbf1",
@@ -192,7 +265,10 @@
       "expected_answer": "Wide Field Camera 3 (WFC3)",
       "expected_passage_id": "338eff8d5bef812c",
       "category": "other_miss",
-      "reason": "Gold passage not in top 5; answer within truncation (token unknown) and answer text absent from returned passages."
+      "reason": "Gold passage not in top 5; answer within truncation (token unknown) and answer text absent from returned passages.",
+      "answer_keywords": [
+        "WFC3|Wide Field Camera 3"
+      ]
     },
     {
       "case_id": "1123d131-7a67-455c-94de-3cd6d0ed8a95",
@@ -200,7 +276,10 @@
       "expected_answer": "The European Space Agency (ESA)",
       "expected_passage_id": "0748430b20d4c32c",
       "category": "other_miss",
-      "reason": "Gold passage not in top 5; answer within truncation (token 348) and answer text absent from returned passages."
+      "reason": "Gold passage not in top 5; answer within truncation (token 348) and answer text absent from returned passages.",
+      "answer_keywords": [
+        "ESA|European Space Agency"
+      ]
     },
     {
       "case_id": "12d75afb-e06f-4619-a58f-931079890f20",
@@ -208,7 +287,10 @@
       "expected_answer": "NICMOS",
       "expected_passage_id": "365260fefd6871e8",
       "category": "other_miss",
-      "reason": "Gold passage not in top 5; answer within truncation (token 37) and answer text absent from returned passages."
+      "reason": "Gold passage not in top 5; answer within truncation (token 37) and answer text absent from returned passages.",
+      "answer_keywords": [
+        "NICMOS"
+      ]
     },
     {
       "case_id": "04872b9b-4a92-4269-9ace-24b1273648b6",
@@ -216,15 +298,23 @@
       "expected_answer": "The International Space Station",
       "expected_passage_id": "18eb0be8733cda6c",
       "category": "false_miss",
-      "reason": "Gold passage not in top 5, but expected answer text appears verbatim in a different returned passage."
+      "reason": "Gold passage not in top 5, but expected answer text appears verbatim in a different returned passage.",
+      "answer_keywords": [
+        "International Space Station"
+      ]
     },
     {
       "case_id": "12e92235-7eda-4786-949b-ef71613886af",
       "question": "The Hubble Space Telescope was deployed into orbit in 1990 aboard which Space Shuttle vehicle?",
       "expected_answer": "Space Shuttle Discovery",
-      "expected_passage_id": "e9f46227d68c4344",
+      "expected_passage_id": "0748430b20d4c32c",
       "category": "false_miss",
-      "reason": "Gold passage not in top 5, but expected answer text appears verbatim in a different returned passage."
+      "reason": "Prior expected_passage_id (e9f46227…) is a generic atmosphere chapter with no Discovery or STS-31; remapped to launch narrative passage 0748430b…",
+      "original_passage_id": "e9f46227d68c4344",
+      "answer_keywords": [
+        "Discovery",
+        "STS-31"
+      ]
     },
     {
       "case_id": "41260b23-74aa-48b2-900d-0018cffd6b81",
@@ -232,7 +322,10 @@
       "expected_answer": "2011",
       "expected_passage_id": "b1878e5581376e1b",
       "category": "false_miss",
-      "reason": "Gold passage not in top 5, but expected answer text appears verbatim in a different returned passage."
+      "reason": "Gold passage not in top 5, but expected answer text appears verbatim in a different returned passage.",
+      "answer_keywords": [
+        "2011"
+      ]
     },
     {
       "case_id": "53f0360a-1e92-4a20-991c-63de9f69cbe5",
@@ -240,15 +333,23 @@
       "expected_answer": "Spherical aberration",
       "expected_passage_id": "0441b8d81d139a34",
       "category": "false_miss",
-      "reason": "Gold passage not in top 5, but expected answer text appears verbatim in a different returned passage."
+      "reason": "Gold passage not in top 5, but expected answer text appears verbatim in a different returned passage.",
+      "answer_keywords": [
+        "spherical aberration"
+      ]
     },
     {
       "case_id": "e0d6de11-f7c8-4f03-b59a-0f655f468051",
       "question": "Which Space Shuttle carried the Hubble Space Telescope into orbit in 1990?",
       "expected_answer": "Space Shuttle Discovery",
-      "expected_passage_id": "99dc035d4a926947",
+      "expected_passage_id": "0748430b20d4c32c",
       "category": "general_knowledge",
-      "reason": "Discovery launched Hubble in 1990 — widely known; passage anchors the eval to the book."
+      "reason": "Prior expected_passage_id (99dc035d…) discusses Spitzer-era background, not the 1990 Discovery launch; remapped to 0748430b…",
+      "original_passage_id": "99dc035d4a926947",
+      "answer_keywords": [
+        "Discovery",
+        "STS-31"
+      ]
     },
     {
       "case_id": "46c01129-52ec-430a-a3df-7996a00258ab",
@@ -256,15 +357,23 @@
       "expected_answer": "STS-61",
       "expected_passage_id": "fcb52c0b9ce7e1aa",
       "category": "general_knowledge",
-      "reason": "STS-61 as the first servicing mission is widely known; passage checks the mission-ops detail."
+      "reason": "STS-61 as the first servicing mission is widely known; passage checks the mission-ops detail.",
+      "answer_keywords": [
+        "STS-61"
+      ]
     },
     {
       "case_id": "b684a7c3-71b4-4724-9240-5105a4135e19",
       "question": "What major optical flaw was discovered in the Hubble Space Telescope's primary mirror that significantly degraded its early images?",
       "expected_answer": "A spherical aberration in the primary mirror",
-      "expected_passage_id": "b0148ee1853ddf62",
+      "expected_passage_id": "c1f6fbd5e4cb928c",
       "category": "general_knowledge",
-      "reason": "The flawed primary mirror is textbook Hubble history; naive search often misses the gold passage."
+      "reason": "Prior expected_passage_id (b0148ee…) is a corrupted FIRST LIGHT caption with no aberration text; remapped to Allen Committee passage c1f6fbd5…",
+      "original_passage_id": "b0148ee1853ddf62",
+      "answer_keywords": [
+        "spherical aberration",
+        "primary mirror"
+      ]
     },
     {
       "case_id": "e2c92ca0-68be-47b1-9d8f-462585f86af7",
@@ -272,7 +381,10 @@
       "expected_answer": "Pillars of Creation",
       "expected_passage_id": "3dacf196fb39adfc",
       "category": "general_knowledge",
-      "reason": "Pillars of Creation is an iconic public image; keeps a real passage id for retrieval evals."
+      "reason": "Pillars of Creation is an iconic public image; keeps a real passage id for retrieval evals.",
+      "answer_keywords": [
+        "Pillars of Creation"
+      ]
     },
     {
       "case_id": "unanswerable-reentry-date",
