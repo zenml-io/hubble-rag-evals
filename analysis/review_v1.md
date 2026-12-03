@@ -551,7 +551,7 @@ Sources: [37475880c6ef46e1]
   - 37475880c6ef46e1: yes
 - **Expected answer:** The European Space Agency (ESA)
 - **Expected passage ID:** 0748430b20d4c32c
-- **My notes:**
+- **My notes:** v2 replay #75 passed citation_grounded even though the cited passage doesn't contain 1977; keyword check is weak for this case. Not fixed, noting for the blog.
 
 ### `12d75afb-e06f-4619-a58f-931079890f20`
 
@@ -665,7 +665,7 @@ Sources: [9a8af5e43835a0b7]
   - 9a8af5e43835a0b7: yes
 - **Expected answer:** 2011
 - **Expected passage ID:** b1878e5581376e1b
-- **My notes:**
+- **My notes:** Answer key: `accepted_passage_ids` includes 9a8af5e43835a0b7 (v2 replay #71 cited this for Shuttle 2011; gold b1878e5581376e1b missed top 5).
 
 ### `53f0360a-1e92-4a20-991c-63de9f69cbe5`
 
@@ -873,7 +873,7 @@ Sources: [060d96c15b95e3a1] [0748430b20d4c32c]
   - 0748430b20d4c32c: yes
 - **Expected answer:** not found in the documents
 - **Expected passage ID:** null
-- **My notes:**
+- **My notes:** Relabeled answerable (truncation_miss): passage 41311314c93f39ae gives Goddard 2036 / 2028 worst-case reentry; same text as case 2855e462. V1 agent abstained on naive retrieval.
 
 ### `unanswerable-safe-mode-now`
 

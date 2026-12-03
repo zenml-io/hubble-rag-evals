@@ -44,7 +44,8 @@ COHORT_ANSWER_KEYWORDS: dict[str, list[str]] = {
     "e0d6de11-f7c8-4f03-b59a-0f655f468051": ['Discovery'],
     "46c01129-52ec-430a-a3df-7996a00258ab": ['STS-61'],
     "b684a7c3-71b4-4724-9240-5105a4135e19": ['spherical aberration', 'primary mirror'],
-    "e2c92ca0-68be-47b1-9d8f-462585f86af7": ['Pillars of Creation']
+    "e2c92ca0-68be-47b1-9d8f-462585f86af7": ['Pillars of Creation'],
+    "unanswerable-reentry-date": ['2036']
 }
 # COHORT_ANSWER_KEYWORDS_END
 
