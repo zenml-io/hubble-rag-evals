@@ -2,6 +2,8 @@
 
 Recorded **hubble-mission-ops** v1 (naive retriever). Cohort `hubble-v1-baseline@1` — **39** sessions.
 
+Final v2/v3 comparison runs (`hubble-v2-final`, `hubble-v3-final`) used **answer_correct@v5** and **citation_grounded@v5** (before the spherical-aberration keyword trim); newer evaluator versions apply to future runs only.
+
 Facts only; correctness judgments left blank for human review.
 
 ## anchor (1)
