@@ -736,7 +736,7 @@ Sources: [c1f6fbd5e4cb928c] [ac951dbaabb51de8]
   - ac951dbaabb51de8: yes
 - **Expected answer:** A spherical aberration in the primary mirror
 - **Expected passage ID:** b0148ee1853ddf62
-- **My notes:**
+- **My notes:** v3 session #0114 said "main mirror" (not "primary mirror") and failed answer_correct; keywords trimmed to spherical aberration only.
 
 ### `e0d6de11-f7c8-4f03-b59a-0f655f468051`
 
