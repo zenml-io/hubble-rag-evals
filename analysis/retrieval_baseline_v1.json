@@ -1,0 +1,43 @@
+{
+  "evaluator": "retrieval@3",
+  "cohort": "hubble-v1-baseline@1",
+  "scored_cases": 34,
+  "skipped_unanswerable": 5,
+  "overall": {
+    "recall_at_5": 0.38235294117647056,
+    "mrr": 0.3284313725490196
+  },
+  "by_category": {
+    "anchor": {
+      "n": 1,
+      "recall_at_5": 0.0,
+      "mrr": 0.0
+    },
+    "false_miss": {
+      "n": 4,
+      "recall_at_5": 0.0,
+      "mrr": 0.0
+    },
+    "general_knowledge": {
+      "n": 4,
+      "recall_at_5": 0.5,
+      "mrr": 0.3333333333333333
+    },
+    "hit_rank1": {
+      "n": 10,
+      "recall_at_5": 1.0,
+      "mrr": 0.9333333333333332
+    },
+    "other_miss": {
+      "n": 7,
+      "recall_at_5": 0.14285714285714285,
+      "mrr": 0.07142857142857142
+    },
+    "truncation_miss": {
+      "n": 8,
+      "recall_at_5": 0.0,
+      "mrr": 0.0
+    }
+  },
+  "review_disagreements": []
+}
