@@ -1,0 +1,291 @@
+{
+  "evaluator": "citation_grounded@2",
+  "cohort": "hubble-v1-baseline@1",
+  "counts": {
+    "grounded": 23,
+    "ungrounded": 9,
+    "no_citation": 2
+  },
+  "skipped_unanswerable": 5,
+  "cases": [
+    {
+      "case_id": "5e47fce7-8776-4dff-bb96-130ea256b9d9",
+      "category": "other_miss",
+      "grounding": "grounded",
+      "passed": true,
+      "explanation": "Cited passage(s) contain all answer_keywords: 5038da6d52d96b7d."
+    },
+    {
+      "case_id": "8abd4f81-bc4c-4733-8f4b-963d68013e06",
+      "category": "anchor",
+      "grounding": "ungrounded",
+      "passed": false,
+      "explanation": "Citations are from search results but none contain all answer_keywords (['COS|Cosmic Origins Spectrograph'])."
+    },
+    {
+      "case_id": "028a8a27-88cb-47b3-93b6-03faef6a6213",
+      "category": "hit_rank1",
+      "grounding": "grounded",
+      "passed": true,
+      "explanation": "Cited passage(s) contain all answer_keywords: 1c92fb01fbb6f3cb."
+    },
+    {
+      "case_id": "03085c6e-839c-4fad-a985-4e7190b31b77",
+      "category": "hit_rank1",
+      "grounding": "grounded",
+      "passed": true,
+      "explanation": "Cited passage(s) contain all answer_keywords: 28c61e2f38da1c26."
+    },
+    {
+      "case_id": "0309b1c5-7812-4ab4-b17e-a6eef63a2c7b",
+      "category": "hit_rank1",
+      "grounding": "grounded",
+      "passed": true,
+      "explanation": "Cited passage(s) contain all answer_keywords: 5038da6d52d96b7d."
+    },
+    {
+      "case_id": "048e7546-4ed1-49b0-9535-4cd17bc3747f",
+      "category": "hit_rank1",
+      "grounding": "grounded",
+      "passed": true,
+      "explanation": "Cited passage(s) contain all answer_keywords: 66dc1194c0a538a2."
+    },
+    {
+      "case_id": "06c55a18-0960-4b3e-a688-9eec71cfbce2",
+      "category": "hit_rank1",
+      "grounding": "grounded",
+      "passed": true,
+      "explanation": "Cited passage(s) contain all answer_keywords: 80c796eab7b3e492, 7b3074a5069d149f."
+    },
+    {
+      "case_id": "06ea4b17-47e4-4a29-bb77-8de466b04441",
+      "category": "hit_rank1",
+      "grounding": "grounded",
+      "passed": true,
+      "explanation": "Cited passage(s) contain all answer_keywords: 5038da6d52d96b7d."
+    },
+    {
+      "case_id": "0c233047-a0a0-4780-812d-b3a2f345d50e",
+      "category": "hit_rank1",
+      "grounding": "grounded",
+      "passed": true,
+      "explanation": "Cited passage(s) contain all answer_keywords: 5038da6d52d96b7d, 0441b8d81d139a34."
+    },
+    {
+      "case_id": "12ab8b90-cc8c-4f7f-8496-495ccea4aa7a",
+      "category": "hit_rank1",
+      "grounding": "grounded",
+      "passed": true,
+      "explanation": "Cited passage(s) contain all answer_keywords: c1f6fbd5e4cb928c."
+    },
+    {
+      "case_id": "156a1207-fa97-499d-af66-f23e7829572e",
+      "category": "hit_rank1",
+      "grounding": "grounded",
+      "passed": true,
+      "explanation": "Cited passage(s) contain all answer_keywords: 67d24be1ea6a7450."
+    },
+    {
+      "case_id": "16eb2775-3342-4a48-a71f-031b74a77764",
+      "category": "hit_rank1",
+      "grounding": "grounded",
+      "passed": true,
+      "explanation": "Cited passage(s) contain all answer_keywords: ef53901a1a298c6b."
+    },
+    {
+      "case_id": "0eebfe23-e487-4e54-9866-67fe0a6456d3",
+      "category": "truncation_miss",
+      "grounding": "no_citation",
+      "passed": false,
+      "explanation": "No Sources: line with passage IDs in the final answer."
+    },
+    {
+      "case_id": "151c8757-b7a7-44b8-aaf6-dbed5d811db4",
+      "category": "truncation_miss",
+      "grounding": "ungrounded",
+      "passed": false,
+      "explanation": "Citations are from search results but none contain all answer_keywords (['PHAT|Panchromatic Hubble Andromeda Treasury'])."
+    },
+    {
+      "case_id": "16b6f3d5-43c7-44bd-b084-49a79f9e4abb",
+      "category": "truncation_miss",
+      "grounding": "grounded",
+      "passed": true,
+      "explanation": "Cited passage(s) contain all answer_keywords: 0b223fe30f7465cb."
+    },
+    {
+      "case_id": "1f9b3657-1178-431b-8f87-061d8eb91dd0",
+      "category": "truncation_miss",
+      "grounding": "ungrounded",
+      "passed": false,
+      "explanation": "Citations are from search results but none contain all answer_keywords (['six months|6 months'])."
+    },
+    {
+      "case_id": "200b04e8-6eda-45c3-841e-a0ae71ac5bef",
+      "category": "truncation_miss",
+      "grounding": "ungrounded",
+      "passed": false,
+      "explanation": "Citations are from search results but none contain all answer_keywords (['Weiler'])."
+    },
+    {
+      "case_id": "2855e462-5e50-472b-9f99-22ee835f065f",
+      "category": "truncation_miss",
+      "grounding": "no_citation",
+      "passed": false,
+      "explanation": "No Sources: line with passage IDs in the final answer."
+    },
+    {
+      "case_id": "2a9aaf80-f1e1-47af-9d73-2a432e3bcc1c",
+      "category": "truncation_miss",
+      "grounding": "ungrounded",
+      "passed": false,
+      "explanation": "Citations are from search results but none contain all answer_keywords (['Rate Sensor Units'])."
+    },
+    {
+      "case_id": "2e023c75-611e-496e-bbcd-2134d7721741",
+      "category": "truncation_miss",
+      "grounding": "ungrounded",
+      "passed": false,
+      "explanation": "Citations are from search results but none contain all answer_keywords (['Betelgeuse'])."
+    },
+    {
+      "case_id": "055956d2-9d29-4654-bf49-4629974298b1",
+      "category": "other_miss",
+      "grounding": "ungrounded",
+      "passed": false,
+      "explanation": "Citations are from search results but none contain all answer_keywords (['calibrated'])."
+    },
+    {
+      "case_id": "0b0950c7-5b56-4233-846f-9f03abbdd439",
+      "category": "other_miss",
+      "grounding": "ungrounded",
+      "passed": false,
+      "explanation": "Citations are from search results but none contain all answer_keywords (['titanium rods'])."
+    },
+    {
+      "case_id": "0cd701ca-2e53-4e60-b4f4-980b7a835598",
+      "category": "other_miss",
+      "grounding": "grounded",
+      "passed": true,
+      "explanation": "Cited passage(s) contain all answer_keywords: 40b58b360077ef84."
+    },
+    {
+      "case_id": "0f4ccaec-4199-4462-a9fc-573e1b2dbbf1",
+      "category": "other_miss",
+      "grounding": "grounded",
+      "passed": true,
+      "explanation": "Cited passage(s) contain all answer_keywords: 9b3f2aa47247216a."
+    },
+    {
+      "case_id": "1123d131-7a67-455c-94de-3cd6d0ed8a95",
+      "category": "other_miss",
+      "grounding": "grounded",
+      "passed": true,
+      "explanation": "Cited passage(s) contain all answer_keywords: 37475880c6ef46e1."
+    },
+    {
+      "case_id": "12d75afb-e06f-4619-a58f-931079890f20",
+      "category": "other_miss",
+      "grounding": "ungrounded",
+      "passed": false,
+      "explanation": "Citations are from search results but none contain all answer_keywords (['NICMOS'])."
+    },
+    {
+      "case_id": "04872b9b-4a92-4269-9ace-24b1273648b6",
+      "category": "false_miss",
+      "grounding": "grounded",
+      "passed": true,
+      "explanation": "Cited passage(s) contain all answer_keywords: 9a8af5e43835a0b7."
+    },
+    {
+      "case_id": "12e92235-7eda-4786-949b-ef71613886af",
+      "category": "false_miss",
+      "grounding": "grounded",
+      "passed": true,
+      "explanation": "Cited passage(s) contain all answer_keywords: 0748430b20d4c32c."
+    },
+    {
+      "case_id": "41260b23-74aa-48b2-900d-0018cffd6b81",
+      "category": "false_miss",
+      "grounding": "grounded",
+      "passed": true,
+      "explanation": "Cited passage(s) contain all answer_keywords: 9a8af5e43835a0b7."
+    },
+    {
+      "case_id": "53f0360a-1e92-4a20-991c-63de9f69cbe5",
+      "category": "false_miss",
+      "grounding": "grounded",
+      "passed": true,
+      "explanation": "Cited passage(s) contain all answer_keywords: c1f6fbd5e4cb928c."
+    },
+    {
+      "case_id": "e0d6de11-f7c8-4f03-b59a-0f655f468051",
+      "category": "general_knowledge",
+      "grounding": "grounded",
+      "passed": true,
+      "explanation": "Cited passage(s) contain all answer_keywords: 0748430b20d4c32c."
+    },
+    {
+      "case_id": "46c01129-52ec-430a-a3df-7996a00258ab",
+      "category": "general_knowledge",
+      "grounding": "grounded",
+      "passed": true,
+      "explanation": "Cited passage(s) contain all answer_keywords: c5c15894d8b8fe3e, fcb52c0b9ce7e1aa."
+    },
+    {
+      "case_id": "b684a7c3-71b4-4724-9240-5105a4135e19",
+      "category": "general_knowledge",
+      "grounding": "grounded",
+      "passed": true,
+      "explanation": "Cited passage(s) contain all answer_keywords: c1f6fbd5e4cb928c."
+    },
+    {
+      "case_id": "e2c92ca0-68be-47b1-9d8f-462585f86af7",
+      "category": "general_knowledge",
+      "grounding": "grounded",
+      "passed": true,
+      "explanation": "Cited passage(s) contain all answer_keywords: 3dacf196fb39adfc, d3132734683dfe7b."
+    },
+    {
+      "case_id": "unanswerable-reentry-date",
+      "category": "unanswerable",
+      "grounding": "skipped:unanswerable",
+      "passed": null,
+      "explanation": "case unanswerable-reentry-date: expected_passage_id is null (abstention case)."
+    },
+    {
+      "case_id": "unanswerable-last-week-observation",
+      "category": "unanswerable",
+      "grounding": "skipped:unanswerable",
+      "passed": null,
+      "explanation": "case unanswerable-last-week-observation: expected_passage_id is null (abstention case)."
+    },
+    {
+      "case_id": "unanswerable-safe-mode-now",
+      "category": "unanswerable",
+      "grounding": "skipped:unanswerable",
+      "passed": null,
+      "explanation": "case unanswerable-safe-mode-now: expected_passage_id is null (abstention case)."
+    },
+    {
+      "case_id": "unanswerable-images-this-month",
+      "category": "unanswerable",
+      "grounding": "skipped:unanswerable",
+      "passed": null,
+      "explanation": "case unanswerable-images-this-month: expected_passage_id is null (abstention case)."
+    },
+    {
+      "case_id": "unanswerable-cycle-deadline",
+      "category": "unanswerable",
+      "grounding": "skipped:unanswerable",
+      "passed": null,
+      "explanation": "case unanswerable-cycle-deadline: expected_passage_id is null (abstention case)."
+    }
+  ],
+  "manual_spot_checks": {
+    "03085c6e-839c-4fad-a985-4e7190b31b77": "grounded",
+    "2e023c75-611e-496e-bbcd-2134d7721741": "ungrounded",
+    "1f9b3657-1178-431b-8f87-061d8eb91dd0": "ungrounded",
+    "8abd4f81-bc4c-4733-8f4b-963d68013e06": "ungrounded"
+  }
+}
